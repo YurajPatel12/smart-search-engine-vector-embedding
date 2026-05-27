@@ -1,0 +1,2 @@
+semantic_avg_time_ms,keyword_avg_time_ms,semantic_top1_acc,semantic_top3_acc,keyword_top1_acc,keyword_top3_acc
+0.0,1.3333333333333333,0.8,0.9333333333333333,0.6,0.9333333333333333
