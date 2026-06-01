@@ -4,3 +4,12 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 results/search_logs.csv
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+.DS_Store
+.ipynb_checkpoints/
+results/search_logs.csv

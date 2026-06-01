@@ -41,9 +41,15 @@ def safe_read_csv(path):
 
 def display_result_card(rank, title, category, content, score, method, time_ms):
     import streamlit as st
-    st.markdown(f"**{rank}. {title}**  ")
-    st.markdown(f"- **Category:** {category}  ")
-    st.markdown(f"- **{method} Similarity Score:** {format_score(score)}  ")
-    st.markdown(f"- **Search time (ms):** {time_ms}  ")
-    st.markdown(f"- **Preview:** {content[:400]}{'...' if len(content)>400 else ''}")
+    preview_text = content[:340] + ('...' if len(content) > 340 else '')
+    top_class = ' top-result' if rank == 1 else ''
+    st.markdown(
+        f"<div class='result-card{top_class}'>"
+        f"<div class='title'>{rank}. {title}</div>"
+        f"<span class='badge'>{category}</span>"
+        f"<div class='meta'><strong>{method} score:</strong> {format_score(score)} &middot; <strong>Search time:</strong> {time_ms:.0f} ms</div>"
+        f"<div class='preview'>{preview_text}</div>"
+        f"</div>",
+        unsafe_allow_html=True,
+    )
     st.markdown('---')
