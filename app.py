@@ -36,16 +36,35 @@ def apply_custom_css():
           --accent-soft: rgba(124,58,237,0.20);
           --shadow: 0 18px 40px rgba(15,23,42,0.28);
         }
-        .stApp, .main .block-container, [data-testid="stSidebar"] {
+        .stApp, .main .block-container {
           background: var(--app-bg) !important;
           color: var(--text-primary) !important;
+        }
+        [data-testid="stSidebar"] {
+          background: var(--app-bg) !important;
+          color: var(--text-primary) !important;
+          border-right: 3px solid var(--accent) !important;
+          border-image: linear-gradient(to bottom, var(--accent-strong), var(--accent), transparent) 1 !important;
         }
         div.block-container {
           max-width: 1180px;
           padding: 1.8rem 2rem 2rem !important;
         }
-        h1 { font-size: 2.9rem !important; margin-bottom: 0.35rem !important; letter-spacing: -0.04em !important; }
-        h2 { font-size: 2rem !important; margin-top: 1.4rem !important; margin-bottom: 0.55rem !important; }
+        h1 { 
+          font-size: 2.9rem !important; 
+          margin-bottom: 1.5rem !important; 
+          letter-spacing: -0.04em !important; 
+          border-bottom: 3px solid transparent !important;
+          border-image: linear-gradient(to right, var(--accent-strong), var(--accent-soft), transparent) 1 !important;
+          padding-bottom: 0.6rem !important;
+        }
+        h2 { 
+          font-size: 2rem !important; 
+          margin-top: 1.4rem !important; 
+          margin-bottom: 1.2rem !important; 
+          border-bottom: 1px solid var(--border) !important;
+          padding-bottom: 0.5rem !important;
+        }
         h3 { font-size: 1.45rem !important; margin-top: 1.1rem !important; margin-bottom: 0.5rem !important; }
         p, li, span, label { color: var(--text-secondary) !important; line-height: 1.75 !important; }
         .section-card, .result-card, .sidebar-card, .summary-card, .metric-card {
@@ -122,12 +141,31 @@ def apply_custom_css():
           margin: 0 !important;
           padding: 0 !important;
         }
+        /* Card-style sections for input areas */
+        div[data-testid="stTextInput"], 
+        div[data-testid="stSelectbox"] {
+          background: var(--card-bg) !important;
+          border: 1px solid var(--border) !important;
+          border-radius: 16px !important;
+          padding: 1.2rem 1.5rem !important;
+          box-shadow: var(--shadow) !important;
+          margin-bottom: 1.5rem !important;
+        }
+        div[data-testid="stTextInput"] label, 
+        div[data-testid="stSelectbox"] label {
+          font-weight: 600 !important;
+          color: var(--text-primary) !important;
+          font-size: 1.05rem !important;
+          margin-bottom: 0.6rem !important;
+        }
+        /* Style the actual inputs inside the cards */
         input[type="text"], textarea, select, .stTextInput>div>div>input, .stTextArea>div>div>textarea, .stSelectbox>div>div>div>div>select {
           border-radius: 0.95rem !important;
           border: 1px solid var(--border) !important;
           padding: 0.88rem 0.95rem !important;
-          background-color: var(--card-bg) !important;
+          background-color: var(--app-bg) !important;
           color: var(--text-primary) !important;
+          box-shadow: inset 0 2px 4px rgba(0,0,0,0.02) !important;
         }
         textarea { min-height: 120px !important; }
         .stRadio > div { gap: 0.6rem !important; }
